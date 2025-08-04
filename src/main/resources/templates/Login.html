@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8">
+  <title>HolyMusic - Login</title>
+  <link rel="shortcut icon" th:href="@{/Images/MusicalNote.jpg}" />
+  <link rel="stylesheet" type="text/css" media="all" href="/CSS/mystyle.css" th:href="@{/CSS/mystyle.css}"/>
+</head>
+
+<body>
+
+<div class="auth-container">
+  <h1>Login to HolyMusic</h1>
+  <p>Enter your credentials to access your account.</p>
+
+  <form th:action="@{/CheckLogin}" method="POST">
+    <fieldset>
+      <div>
+        <label for="user">Username</label>
+        <input type="text" id="user" name="user" required>
+      </div>
+      <div>
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required>
+      </div>
+      <input type="submit" id="loginButton" value="Login">
+      <p th:class="error" th:if="${errorMsg}" th:text="${errorMsg}"></p>
+    </fieldset>
+  </form>
+
+  <div class="auth-switch">
+    Don't have an account? <a th:href="@{/GoToRegistrationPage}">Sign Up</a>
+  </div>
+</div>
+
+</body>
+</html>

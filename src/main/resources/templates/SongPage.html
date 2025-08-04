@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title th:text="${song.songTitle} + ' - HolyMusic'">Song Page</title>
+	<link rel="shortcut icon" th:href="@{/Images/MusicalNote.jpg}" />
+	<link rel="stylesheet" type="text/css" media="all" href="../CSS/mystyle.css" th:href="@{/CSS/mystyle.css}" />
+</head>
+
+<body>
+
+<div class="main-header">
+  <div class="header-content">
+    <h1>HolyMusic</h1>
+    <div class="user-info-header">
+      <div class="welcome-message">From playlist: <span th:text="${playlist.title}">Playlist</span></div>
+      <div class="logout">
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="page-section active-section">
+	<h2 th:text="${song.songTitle}">Song Title</h2>
+	
+	<div class="song-details-container">
+		<!-- Media Column: Album Art and Audio Player -->
+		<div class="song-media-column">
+			<img th:src="@{/GetImage/{image}(image=${song.imgFile})}" alt="Album Art" class="song-details-album-art" />
+			<audio controls class="song-details-audio-player">
+				<source th:src="@{/GetSong/{song}(song=${song.songFile})}" type="audio/mpeg">
+				Your browser does not support the audio element.
+			</audio>
+		</div>
+
+		<!-- Metadata Column: Song Info -->
+		<div class="song-metadata-column">
+			<h3>Song Details</h3>
+			<ul class="song-details-list">
+				<li><strong>Artist:</strong> <span th:text="${song.author}">Artist</span></li>
+				<li><strong>Album:</strong> <span th:text="${song.albumTitle}">Album</span></li>
+				<li><strong>Year:</strong> <span th:text="${song.publicationYear}">Year</span></li>
+				<li><strong>Genre:</strong> <span th:text="${song.kindOf}">Genre</span></li>
+			</ul>
+		</div>
+	</div>
+
+	<div class="navigation-buttons">
+		<a th:href="@{/GoToPlayListPage(playlistId=${playlist.id})}" class="nav-button">Back to Playlist</a>
+	</div>
+</div>
+
+</body>
+</html>

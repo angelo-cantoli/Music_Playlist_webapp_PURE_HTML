@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> Home </title>
+  <link rel="shortcut icon" th:href="@{/Images/MusicalNote.jpg}" />
+  <link rel="stylesheet" type="text/css" media="all"
+        href="../CSS/mystyle.css" th:href="@{/CSS/mystyle.css}" />
+</head>
+
+<body>
+<div class="main-header">
+  <div class="header-content">
+    <h1>HolyMusic</h1>
+    <div class="user-info-header">
+      <div class="welcome-message">Nice to see you again <span th:text="${user.userName}"></span></div>
+      <div class="logout">
+        <a th:href="@{Logout}">Logout</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="page-section active-section">
+  <div class="home-columns-container">
+
+  <div class="home-column">
+    <h3>Your Playlists</h3>
+    <div th:if="${#lists.isEmpty(playlists)}">
+      <p>No playlist created yet.</p>
+    </div>
+    <div th:if="${not #lists.isEmpty(playlists)}">
+      <table>
+        <thead>
+        <tr>
+          <th>Playlist Name</th>
+          <th>Creation Date</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="p : ${playlists}">
+          <td><a th:href="@{GoToPlayListPage(playlistId=${p.id} , section=0)}">
+            <span th:text="${p.title}"></span></a>
+          </td>
+          <td><span th:text="${#dates.format(p.creationDate , 'dd.MM.yyyy')}"></span></td>
+        </tr>
+        </tbody>
+      </table>
+      <p th:class="error" th:text="${errorMsg2}"></p>
+    </div>
+
+    <fieldset class="createPlaylistField">
+      <legend>Create a New Playlist</legend>
+      <form th:action="@{/CreatePlaylist}" method="POST">
+        <p>Title: <input type="text" id="playlistTitle" name="title" required></p>
+        
+        <div th:if="${not #lists.isEmpty(userSongs)}">
+          <p>Select songs to add (optional):</p>
+          <div th:each="song : ${userSongs}">
+            <label>
+              <input type="checkbox" name="selectedSongs" th:value="${song.id}">
+              <span th:text="${song.songTitle + ' - ' + song.author + ' (' + song.publicationYear + ')'}"></span>
+            </label>
+          </div>
+        </div>
+        <div th:if="${#lists.isEmpty(userSongs)}">
+          <p><em>No songs available. Upload some songs first to add them to your playlist.</em></p>
+        </div>
+        
+        <p><input type="submit" value="Create"></p>
+        <p th:class="error" th:text="${errorMsg}"></p>
+      </form>
+    </fieldset>
+  </div>
+
+  <div class="home-column">
+    <h3>Add a New Song</h3>
+    <fieldset class="createSongField">
+      <legend>Song Details</legend>
+      <form th:action="@{/CreateSong}" method="POST" enctype="multipart/form-data">
+        <p>Title: 					<input type="text" id="songTitle" name="title" required></p>
+        <p>Genre:					<select id="genre" name="genre" required>
+          <option value="Dance"> Dance </option>
+          <option value="Pop">   Pop   </option>
+          <option value="Rap">   Rap   </option>
+          <option value="Rock">  Rock  </option>
+          <option value="Classical"> Classical </option>
+          <option value="Jazz"> Jazz </option>
+          <option value="Blues"> Blues </option>
+          <option value="Metal"> Metal </option>
+        </select></p>
+        <p>Album title: 			<input type="text" id="albumTitle" name="albumTitle"></p>
+        <p>Artist: 					<input type="text" id="artist" name="artist" required></p>
+        <p>Album publication year: 	<input type="number" id="publicationYear" name="publicationYear" required></p>
+        <p>Album image: 			<input type="file" name="imgFile" accept="image/*"></p>
+        <p>MP3 file: 				<input type="file" name="songFile" accept="audio/*" required></p>
+        <p><input type="submit" value="Add Song"></p>
+        <p th:class="error" th:if="${errorMsg1}" th:text="${errorMsg1}"></p>
+      </form>
+    </fieldset>
+  </div>
+</div>
+</div>
+
+<br>
+<p th:class="success" th:if="${successMsg}" th:text="${successMsg}"></p>
+
+</body>
+
+</html>

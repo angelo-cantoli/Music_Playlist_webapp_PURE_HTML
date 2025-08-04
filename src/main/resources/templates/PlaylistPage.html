@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+
+	<title th:text="${playlist.title} + ' - HolyMusic'">Playlist Page</title>
+	<link rel="shortcut icon" th:href="@{/Images/MusicalNote.jpg}" />
+	<link rel="stylesheet" type="text/css" media="all" href="../CSS/mystyle.css" th:href="@{/CSS/mystyle.css}" />
+</head>
+
+<body>
+
+<div class="main-header">
+  <div class="header-content">
+    <h1>HolyMusic</h1>
+    <div class="user-info-header">
+      <div class="welcome-message">Enjoy your playlist, <span th:text="${user.userName}">User</span>!</div>
+      <div class="logout">
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="playlistPage" class="page-section active-section">
+
+	<h2 th:text="${playlist.title}">Playlist Title</h2>
+
+	<div id="songListContainer">
+
+		<p th:if="${#lists.isEmpty(songsInPlaylist)}">This playlist has no songs yet.</p>
+
+		<a class="song-item" th:each="s : ${songsInPlaylist}" th:href="@{/GoToSongPage(songId=${s.id}, playlistId=${playlist.id})}">
+			<img th:src="@{/GetImage/{image}(image=${s.imgFile})}" alt="Album Art" />
+			<span class="song-title" th:text="${s.songTitle}">Song Title</span>
+		</a>
+	</div>
+
+	<div class="pagination-controls navigation-buttons">
+		<a th:if="${hasPrevPage}" th:href="@{/GoToPlayListPage(playlistId=${playlist.id}, page=${currentPage - 1})}" class="nav-button">Back</a>
+		<a th:if="${hasNextPage}" th:href="@{/GoToPlayListPage(playlistId=${playlist.id}, page=${currentPage + 1})}" class="nav-button">Next</a>
+	</div>
+</div>
+
+	<div class="addSongToPlaylistDiv" th:if="${not #lists.isEmpty(songsNotInPlaylist)}">
+		<fieldset class="addSongToPlaylistFieldset">
+			<legend>Add Songs to the Playlist</legend>
+			<form th:action="@{/AddSong}" method="POST">
+				<input type="hidden" name="playlistId" th:value="${playlist.id}">
+				<p>Select songs to add:</p>
+				<div style="display: flex; flex-direction: column; gap: 8px;">
+					<div th:each="song : ${songsNotInPlaylist}" style="display: block; width: 100%;">
+						<label style="display: flex; align-items: center; gap: 8px; width: 100%;">
+							<input type="checkbox" name="selectedSongs" th:value="${song.id}">
+							<span th:text="${song.songTitle + ' - ' + (song.author != null ? song.author : 'Unknown Artist') + ' (' + song.publicationYear + ')'}"></span>
+						</label>
+					</div>
+				</div>
+				<p><input type="submit" value="Add Selected Songs"></p>
+			</form>
+		</fieldset>
+		<p th:class="error" th:text="${errorMsg}"></p>
+	</div>
+	<p th:if="${#lists.isEmpty(songsNotInPlaylist)}">All your songs are already in this playlist.</p>
+
+
+	<div class="navigation-buttons">
+		<a th:href="@{/GoToHomePage}" class="nav-button">Back to Home</a>
+	</div>
+	<p th:class="error" th:text="${errorMsg1}"></p>
+
+</div>
+
+</body>
+</html>
